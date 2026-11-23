@@ -1,0 +1,34 @@
+services:
+  mcp-git-server:
+    build: .
+    image: mcp-git-server:latest
+    container_name: mcp-git-server
+    restart: unless-stopped
+    ports:
+      - "${MCP_PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      TRANSPORT: streamable-http
+      MCP_PATH: /mcp
+      GIT_BINARY: git
+      GIT_HOST: "${GIT_HOST:-github.com}"
+      PAT: "${PAT:-}"
+      CLONE_ROOT: /data/repos
+      CLONE_DEPTH: "1"
+      # Set when the endpoint is reachable by other machines, e.g.
+      # ALLOWED_HOSTS: "mcp.example.com,mcp.example.com:*"
+    volumes:
+      - repos:/data/repos
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  repos:
