@@ -4,6 +4,10 @@ A small MCP (Model Context Protocol) server that clones git repositories on
 request. It exposes one MCP tool, `clone_repository`, over Streamable HTTP
 (stdio is also supported), and runs fully inside a container.
 
+> [!NOTE]
+> I had this made mainly for my other project, [NPUStack](https://github.com/SamHarbi/NPUStack), which builds secure podman containers for agent usage. The official, reference mcp git server (mcp-server-git) omits repo creation and cloning as a security measure driven by scoping (You would scope an agent to an already cloned repo, etc). That doesn't work for NPUStack that well, since the agent is fully isolated from the host- with the expectation that all work in the agent container is agent driven. This project then 'closes' that gap and is deployed alongside mcp-server-git.
+
+
 ```
 MCP client ──tools/call clone_repository──> mcp-git-server ──git clone──> /data/repos/owner/name
 ```
