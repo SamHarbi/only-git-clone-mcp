@@ -1,0 +1,10 @@
+.git
+.gitignore
+.venv
+.venv-test
+__pycache__
+*.pyc
+repos
+README.md
+Skills.md
+compose.yaml
